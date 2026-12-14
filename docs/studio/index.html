@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brett Box Studio (web copy)</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+<header>
+  <div class="brand">BRETT BOX</div>
+  <div class="rooms">
+    <button id="roomSongs" class="room" title="songs: what goes on the box">SONGS</button><button id="roomRhythms" class="room" title="rhythms: the collection, and the only place a beat can change">RHYTHMS</button>
+  </div>
+  <div class="transport">
+    <span id="nowSong" class="nowSong"></span>
+    <span id="nowTempo" class="nowTempo" title="↑/↓ nudges the tempo while the song plays, like the box's tempo knob"></span>
+  </div>
+  <div class="fx">
+    <label title="Like the box's EQ pot: middle flat (double-click = middle)">bass <input id="fxTone" type="range" min="0" max="100" value="50"> treble</label>
+    <label title="Like the box's room pot">room <input id="fxRoom" type="range" min="0" max="100" value="65"></label>
+  </div>
+  <label class="check" title="Plays every sample at 22050 Hz in 8-bit mu-law with the box's own room, tone and limiter: exactly what the box plays."><input id="boxMode" type="checkbox"> as the box hears it</label>
+  <div class="status"><span id="dirty"></span><span id="msg"></span></div>
+</header>
+
+<!-- SONGS: what goes on the box. A song = three rhythms picked from the collection, one drum machine, one tempo. -->
+<main id="songsRoom">
+  <section id="songsPane" class="pane">
+    <div class="paneTitle">SONGS <span class="small">on the box, in order · drag to reorder</span></div>
+    <ol id="songList" class="list songs"></ol>
+    <div class="row"><button id="newSong">+ New song</button></div>
+    <div id="offBox"></div>
+  </section>
+
+  <section id="songPane" class="pane">
+    <div class="songHead">
+      <span id="songNum" class="songNum"></span>
+      <input id="sName" class="songName" placeholder="song name">
+      <label>tempo <input id="sTempo" type="number" min="30" max="300"></label>
+      <label>swing <select id="sSwing"><option value="0">off</option><option value="1">light</option><option value="2">medium</option><option value="3">heavy</option></select></label>
+      <select id="sKit" title="the drum machine for A, B and Fill"></select>
+    </div>
+    <div class="songTools">
+      <button id="undoSong" class="small" title="undo the last change to a song (⌘Z), many steps back; also a deleted song or the song order">Undo</button>
+      <button id="revertSong" class="small" title="put this song back to its default (Undo brings yours back)">Back to default</button>
+      <button id="saveDefSong" class="small" title="make this version the song's default">Save as default</button>
+      <button id="dupSong" class="small" title="a copy of this song right after it, to experiment with">Duplicate</button>
+      <button id="delSong" class="danger small" title="delete this song (Undo brings it back)">Delete</button>
+    </div>
+    <div id="parts"></div>
+    <div id="songErrors" class="errors"></div>
+
+
+  </section>
+
+  <section id="pickPane" class="pane">
+    <div class="paneTitle"><span id="pickTitle"></span> <span id="pCount" class="small"></span></div>
+    <div id="pickHint" class="small pickHint"></div>
+    <div class="row"><input id="pSearch" type="search" placeholder="search"></div>
+    <div class="row"><select id="pStyle"></select><select id="pMeter"></select></div>
+    <ul id="pickList" class="list lib"></ul>
+  </section>
+</main>
+
+<!-- RHYTHMS: the collection. The only place a beat can change. -->
+<main id="rhythmsRoom" class="hidden">
+  <section id="rhythmsPane" class="pane">
+    <div class="paneTitle">RHYTHMS <span class="small">click = open and hear it</span></div>
+    <div class="row"><input id="rSearch" type="search" placeholder="search"></div>
+    <div class="row">
+      <select id="rKind"><option value="pattern">rhythms</option><option value="fill">fills</option><option value="">all</option></select>
+      <select id="rStyle"></select>
+      <select id="rMeter"></select>
+      <span id="rCount" class="small"></span>
+    </div>
+    <ul id="rhythmList" class="list rlist"></ul>
+    <div class="row"><button id="newPattern">+ New rhythm</button></div>
+  </section>
+
+  <section id="editorPane" class="pane">
+    <div id="backBar" class="backBar hidden"><a id="backLink" href="#"></a></div>
+    <div class="edHead">
+      <input id="pName" class="rhythmName" placeholder="rhythm name">
+      <a id="bookLink" class="bookLink" target="brettbook"></a>
+      <span id="usedIn" class="usedIn"></span>
+    </div>
+    <div class="fields">
+      <span id="gridPlay" class="gridPlay" title="play / stop (space)">&#9654;</span>
+      <span id="lockBtn" class="lockBtn" title="every rhythm opens locked; click to change it (it locks again when you open another rhythm)"></span>
+      <select id="gridKit" title="the drum machine it plays in here, on its own; in a song it plays in the song's"></select>
+      <label title="the tempo it plays at here, on its own; in a song it plays at the song's">tempo <input id="pTempo" type="number" min="30" max="300"></label>
+      <label>beats/bar <input id="pBeats" type="number" min="1" max="16"></label>
+      <label>steps/beat <select id="pSteps"><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
+    </div>
+    <div id="sharedWarn" class="sharedWarn hidden"></div>
+    <div id="grid" class="grid"></div>
+    <div id="cellStatus" class="cellStatus"></div>
+    <span id="patErrors" class="errors"></span>
+    <div class="row edButtons">
+      <button id="copyPattern" title="a copy of this rhythm that is yours to change; this one stays as it is">Make my own copy</button>
+      <button id="revertPattern">Back to default</button>
+      <button id="saveDefPattern" title="make this version the rhythm's default">Save as default</button>
+      <button id="delPattern" class="danger" title="only a rhythm no song uses can be deleted">Delete</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="kitsOnBox"><b>ON THE BOX</b> <span id="kitChecks"></span></div>
+  <span class="flash"><span id="flashBar"><i></i></span> <span id="flashText"></span></span>
+  <button id="toggleLog" class="small">Log</button>
+  <button id="send" class="primary">Send to box</button>
+  <pre id="log" class="log hidden"></pre>
+  <div class="webNote">Web copy of the <a href="../brett-box.html">Brett Box</a> studio. Pick a song and press Space to play.
+    Changes you make stay in this browser.<button id="webReset">Reset my changes</button><br>
+    <span class="credits">Sounds: recordings of the original machines from the <a href="https://samples.kb6.de/" target="_blank" rel="noopener">KB6 Samples Archive</a>
+    (CC BY-NC-ND 4.0), <a href="https://boxedear.com/free.html" target="_blank" rel="noopener">Boxed Ear</a> (CR-78) and MusicRadar (TR-808).
+    Rhythms: <a href="https://shittyrecording.studio" target="_blank" rel="noopener">Pocket Operations</a> by Paul Wenzel (CC BY),
+    <a href="https://drum-patterns.com/" target="_blank" rel="noopener">drum-patterns.com</a>, classic drum machine rhythms, and new ones.</span></div>
+</footer>
+<script src="web-shim.js"></script>
+<script src="transport.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
