@@ -11,7 +11,13 @@ A homemade drum machine. It sits on my organ and plays the sounds of old rhythm 
   <source src="media/brett-box-first-jam.mp4" type="video/mp4">
 </video>
 
-One of the first times I set it up and played along. Rough, but it works.
+This is one of my first times playing with it. I'm a little off the beat; I'll update the video.
+
+## It can make any sound
+
+Inside it's just a small microcontroller (an RP2040 board, programmed with Arduino) and an audio DAC. No sound is fixed in hardware: whatever the code plays comes out. Right now it's a drum machine with the sounds of old rhythm boxes, but the same box can be a sample player or a completely different drum machine. The kits, the rhythms, the controls and the effects are all code I can change.
+
+Next step for me: the pedals.
 
 ## What it does
 
@@ -35,6 +41,8 @@ One of the first times I set it up and played along. Rough, but it works.
 ## How songs get on it
 
 I pick and edit rhythms in a small web editor on my laptop. Songs are saved as plain JSON files, a script turns them into C code, and the box is reflashed over USB.
+
+Here is the application: [Studio](studio/). It has all the songs, rhythms and sounds. Pick a song and press Space to play. Changes you make stay in your browser.
 
 ## Where the sounds and rhythms come from
 
