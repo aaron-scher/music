@@ -13,13 +13,20 @@ A homemade drum machine. It sits on my organ and plays the sounds of old rhythm 
 
 This is one of my first times playing with it. I'm a little off the beat; I'll update the video.
 
-## The idea
+## The problem
 
-On most drum machines you program rhythms on the machine itself, step by step with buttons. That's slow, and it isn't needed anymore. On the Brett Box all of that happens in software. AI can take rhythms from books and websites and program them in seconds, so there's no manual entry. I can still make my own rhythms in the studio and load them onto the box.
+- Vintage rhythm machines are expensive and hard to find.
+- I don't like programming drum patterns by hand, step by step with buttons.
+- I don't want to be tied to one company's software and drum kits.
+- I wanted foot pedals, so I can change parts of a song while both hands stay on the keys.
 
-On the box I just play. Each song has parts (A, B and a fill), and the next step is foot pedals, so I can switch between parts while both hands stay on the keys. That leaves room to be creative: songs with different parts, in any drum kit.
+## What I built
 
-And because the box is just a small microcontroller (an RP2040 board, programmed with Arduino) and an audio DAC, no sound is fixed in hardware. It can use any drum kit, play any sample, or be a completely different drum machine. The kits, the rhythms, the controls and the effects are all code I can change.
+All the programming happens in software on my laptop. AI reads rhythms from books and websites and turns them into patterns in seconds, so there's no manual entry. I can still make my own rhythms in the studio and load them onto the box.
+
+The box itself is just a small microcontroller (an RP2040 board, programmed with Arduino) and an audio DAC, so no sound is fixed in hardware. Right now it plays samples of vintage drum machines, but it can use any drum kit, play any sample, or become a completely different drum machine. The kits, the rhythms, the controls and the effects are all code I can change.
+
+On the box I just play. Each song has parts (A, B and a fill). The next step is the foot pedals, so I can switch between parts with my feet. That leaves room to be creative: songs with different parts, in any drum kit.
 
 ## What it does
 
