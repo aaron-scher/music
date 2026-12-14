@@ -837,7 +837,7 @@ function renderEditor() {
   if (backTo && DB.songs[backTo.song]) $('backLink').textContent = `← back to ${DB.songs[backTo.song].name}`;
 }
 function edTitle() {
-  // where it comes from: "Pocket Ops p.25" (as printed; opens the book there), "modified from …", "my copy of …", or "custom"
+  // where it comes from: "260 Patterns p.59" (as printed; opens the book there), "modified from …", "my copy of …", or "custom"
   const r = bookRef(cur.p), bl = $('bookLink');
   bl.classList.toggle('custom', !r);
   if (r) {
@@ -975,7 +975,7 @@ function describeCell(lane, i) {
   el.querySelectorAll('.lvl').forEach((b) => b.onclick = () => setCell(lane, i, b.dataset.k));
 }
 
-// ---- books (book/books.json): a rhythm's source names its book and printed page, e.g. "Pocket Operations p.25"
+// ---- books (book/books.json): a rhythm's source names its book and printed page, e.g. "260 Drum Machine Patterns p.59"
 let BOOKS = {};
 fetch('/book/books.json').then((r) => r.json()).then((j) => { BOOKS = j; if (cur.p && room === 'rhythms') edTitle(); }).catch(() => {});
 const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

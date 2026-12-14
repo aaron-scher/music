@@ -68,12 +68,15 @@
     window.open(BASE + 'book/' + decodeURIComponent(path).split('/').map(encodeURIComponent).join('/') + (hash ? '#' + hash : ''), a.target || '_blank');
   }, true);
 
-  // a classic rhythm (source "classic drum machine rhythm") would show as "custom" in the editor: call it "classic"
+  // a book that isn't online (books.json "online": false, the copyrighted scan): its page label stays as text, no link
   document.addEventListener('DOMContentLoaded', () => {
     const a = document.getElementById('bookLink');
     if (!a) return;
-    const fix = () => { if (a.textContent === 'custom' && a.title === 'classic drum machine rhythm') a.textContent = 'classic'; };
-    new MutationObserver(fix).observe(a, { childList: true, characterData: true, subtree: true, attributes: true });
+    const fix = () => {
+      const href = a.getAttribute('href') || '', books = typeof BOOKS !== 'undefined' ? Object.values(BOOKS) : [];
+      if (books.some((b) => b && b.online === false && href.startsWith('/book/' + encodeURIComponent(b.file)))) { a.removeAttribute('href'); a.title = 'page in the printed book'; }
+    };
+    new MutationObserver(fix).observe(a, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['href'] });
   });
 
   // "Reset my changes": forget everything this browser saved
