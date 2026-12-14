@@ -1,5 +1,5 @@
 title: Music Projects
-description: Instruments and music gear I build.
+description: Things I build and play.
 remote_theme: pages-themes/primer@v0.6.0
 plugins:
   - jekyll-remote-theme
