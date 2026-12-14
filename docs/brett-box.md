@@ -50,6 +50,8 @@ Part of the point was to see how far AI could take a hardware project. I used it
 
 ![Inside the box during the build: the lid with the pots and screen, the board with the microcontroller and DAC](media/brett-box-inside.jpg)
 
+Lots of WIRES! They connect everything mounted on the box (the buttons, LEDs, potentiometers, the OLED and the encoders) to the DAC and the microcontroller on the board. This is just a fun project, so I didn't bother making neat bundled wire harnesses. It works fine.
+
 - RP2040-Zero microcontroller
 - PCM5102 I2S DAC for the audio
 - 0.96" OLED screen, two rotary encoders, three buttons, three pots
