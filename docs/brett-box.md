@@ -13,18 +13,20 @@ A homemade drum machine. It sits on my organ and plays the sounds of old rhythm 
 
 This is one of my first times playing with it. I'm a little off the beat; I'll update the video.
 
-## It can make any sound
+## The idea
 
-Inside it's just a small microcontroller (an RP2040 board, programmed with Arduino) and an audio DAC. No sound is fixed in hardware: whatever the code plays comes out. Right now it's a drum machine with the sounds of old rhythm boxes, but the same box can be a sample player or a completely different drum machine. The kits, the rhythms, the controls and the effects are all code I can change.
+On most drum machines you program rhythms on the machine itself, step by step with buttons. That's slow, and it isn't needed anymore. On the Brett Box all of that happens in software. AI can take rhythms from books and websites and program them in seconds, so there's no manual entry. I can still make my own rhythms in the studio and load them onto the box.
 
-Next step for me: the pedals.
+On the box I just play. Each song has parts (A, B and a fill), and the next step is foot pedals, so I can switch between parts while both hands stay on the keys. That leaves room to be creative: songs with different parts, in any drum kit.
+
+And because the box is just a small microcontroller (an RP2040 board, programmed with Arduino) and an audio DAC, no sound is fixed in hardware. It can use any drum kit, play any sample, or be a completely different drum machine. The kits, the rhythms, the controls and the effects are all code I can change.
 
 ## What it does
 
 - **Songs.** 105 songs on the box. Each has an A part, a B part and a fill.
 - **Sounds.** Twelve kits: eleven sampled vintage drum machines (Roland CR-78 and TR-808, Linn LM-1, Ace Tone Rhythm Ace, Korg Mini Pops, KR-33 and KR-55, Hammond Auto-Vari 64, Keio Checkmate, Univox Micro Rhythmer 8, Yamaha RX-11) and one mixed kit.
 - **Controls.** A song knob, a second knob for kit, tempo and swing, buttons for Play, A/B and Fill, and three pots for volume, tone and room.
-- **Footswitch jack.** A/B and Fill can be played by foot, so both hands stay on the keys. Changes land on the bar line.
+- **Footswitch jack** for the foot pedals (next step): A/B and Fill by foot, so both hands stay on the keys. Changes land on the bar line.
 - **It remembers** the last song, the songs I like, and the tempo and kit I set for each one.
 
 ## Inside
