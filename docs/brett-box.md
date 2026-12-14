@@ -22,7 +22,7 @@ This is one of my first times playing with it. I'm a little off the beat; I'll u
 
 ## What I built
 
-All the programming happens in software on my laptop. AI reads rhythms from books and websites and turns them into patterns in seconds, so there's no manual entry. The ones on the box so far come from two PDF books, *260 Drum Machine Patterns* and [Pocket Operations](https://shittyrecording.studio) by Paul Wenzel, and from [drum-patterns.com](https://drum-patterns.com/). I can still make my own rhythms in the studio and load them onto the box.
+All the programming happens in software on my laptop. AI reads rhythms from books and websites and turns them into patterns in seconds, so there's no manual entry. The ones on the box so far come from two PDF books, *260 Drum Machine Patterns* and [Pocket Operations](https://shittyrecording.studio) by Paul Wenzel, and from [drum-patterns.com](https://drum-patterns.com/). I can still make my own rhythms in the [studio](studio/) and load them onto the box.
 
 The box itself is just a small microcontroller (an RP2040 board, programmed with Arduino) and an audio DAC, so no sound is fixed in hardware. Right now it plays samples of vintage drum machines, but it can use any drum kit, play any sample, or become a completely different drum machine. The kits, the rhythms, the controls and the effects are all code I can change.
 
