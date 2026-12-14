@@ -59,9 +59,9 @@ Lots of WIRES! They connect everything mounted on the box (the buttons, LEDs, po
 
 ![Circuit schematic](media/brett-box-schematic.svg)
 
-## How songs get on it
+## How to program the rhythm box
 
-I pick and edit rhythms in a small web editor on my laptop. Songs are saved as plain JSON files, a script turns them into C code, and the box is reflashed over USB.
+Plug it into a computer over USB-C. I pick and edit rhythms and make songs in a small web editor on my laptop (the studio). Songs are saved as plain JSON files, a script turns them into C code, and "Send to box" reflashes the box over the cable.
 
 Here is the application: [Studio](studio/). It has all the songs, rhythms and sounds. Pick a song and press Space to play. Changes you make stay in your browser.
 
