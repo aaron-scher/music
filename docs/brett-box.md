@@ -28,6 +28,16 @@ The box itself is just a small microcontroller (an RP2040 board, programmed with
 
 On the box I just play. Each song has parts (A, B and a fill). The next step is the foot pedals, so I can switch between parts with my feet. That leaves room to be creative: songs with different parts, in any drum kit.
 
+## Made with AI
+
+Part of the point was to see how far AI could take a hardware project. I used it (Claude) at every step, not just for the code:
+
+- **Parts list and shopping.** It wrote the bill of materials, compared Czech electronics shops on price and stock, and made the shopping carts I ordered from.
+- **Design.** Every hole, height, pin and wire is kept in one file. From it the AI drew the schematic, the pinouts and the box layout, and checked the clearances inside the box.
+- **Build.** It made a step-by-step build guide for my iPad and full-size paper templates for marking the holes in the box.
+- **Code.** It wrote the firmware on the box and the studio on my laptop.
+- **Rhythms.** It read the rhythms out of the PDF books and websites and turned them into patterns.
+
 ## What it does
 
 - **Songs.** 105 songs on the box. Each has an A part, a B part and a fill.
